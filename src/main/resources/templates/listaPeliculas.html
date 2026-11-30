@@ -20,7 +20,7 @@
         <td th:text ="${p.titulo}"></td>
         <td th:text ="${p.anio}"></td>
         <td th:text ="${p.duracion}"></td>
-        <td th:text ="${p.copias}"></td>
+        <td th:text ="${p.copias == 0} ? 'Agotado' : ${p.copias}"></td>
     </tr>
 </table>
 
