@@ -6,7 +6,7 @@
 </head>
 <body>
 <h1>Películas</h1>
-<h2 th:text= "|El total de peliculas es ${totalPeliculas}|">0</h2>
+<h2 th:if = "${totalPeliculas > 0}" th:text= "|${totalPeliculas} películas en el catálogo|"></h2>
 
 <p th:if = "${totalPeliculas == 0}">No hay películas disponibles</p>
 
