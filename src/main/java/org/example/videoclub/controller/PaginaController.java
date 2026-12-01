@@ -12,6 +12,8 @@ public class PaginaController {
 
     PeliculaRepository peliculaRepository;
 
+    
+
     @GetMapping("/acercaDe")
     public String acercaDe(){
         return "acercaDeVista";
@@ -28,7 +30,7 @@ public class PaginaController {
     }
 
     @GetMapping("/peliculasRuta")
-    public String listaPeliculas(Model model, PeliculaRepository peliculaRepository, HttpSession session){
+    public String listaPeliculas(Model model,HttpSession session){
 
         Integer visitasIndividuales = (Integer) session.getAttribute("visitasIndividuales");
 
