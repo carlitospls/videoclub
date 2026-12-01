@@ -12,7 +12,9 @@ public class PaginaController {
 
     PeliculaRepository peliculaRepository;
 
-    
+    public PaginaController(PeliculaRepository peliculaRepository) {
+        this.peliculaRepository = peliculaRepository;
+    }
 
     @GetMapping("/acercaDe")
     public String acercaDe(){
@@ -43,11 +45,11 @@ public class PaginaController {
 
         visitasGlobales += 1;
 
-
+        
         model.addAttribute("peliculas", peliculaRepository.findAll());
         model.addAttribute("visitasGlobales", visitasGlobales);
         model.addAttribute("visitasIndividuales", visitasIndividuales);
-        model.addAttribute("totalPeliculas",  peliculaRepository.size());
+        model.addAttribute("totalPeliculas",  peliculaRepository.());
         session.setAttribute("visitasIndividuales", visitasIndividuales);
         return "listaPeliculas";
     }
