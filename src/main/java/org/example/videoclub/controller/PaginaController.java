@@ -2,7 +2,6 @@ package org.example.videoclub.controller;
 
 import jakarta.servlet.http.HttpSession;
 import org.example.videoclub.model.Pelicula;
-import org.example.videoclub.repository.PeliculaRepository;
 import org.example.videoclub.service.PeliculaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,7 +13,12 @@ import java.util.List;
 public class PaginaController {
     int visitasGlobales = 0;
 
-    private PeliculaService peliculaService;
+    private final PeliculaService peliculaService;
+
+    public PaginaController(PeliculaService peliculaService) {
+        this.peliculaService = peliculaService;
+    }
+
 
     @GetMapping("/acercaDe")
     public String acercaDe(){
