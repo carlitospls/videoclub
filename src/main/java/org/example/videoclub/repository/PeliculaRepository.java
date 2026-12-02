@@ -14,6 +14,11 @@ public class PeliculaRepository {
     private Pelicula pelicula4 = new Pelicula("Mortadelo y Filemón", 2012, 120,0);
     private Pelicula pelicula5 = new Pelicula("Spiderman 3", 2026, 180,150);
 
+    public PeliculaRepository() {
+        System.out.println("Crando constructor de PeliculaRepository VACÍO. No recibimos nada de momento.");
+
+    }
+
     private List<Pelicula> listDePeliculas = List.of(pelicula1,pelicula2,pelicula3,pelicula4,pelicula5);
 
     public List<Pelicula> findAll() {

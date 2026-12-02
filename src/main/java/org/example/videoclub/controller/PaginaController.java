@@ -11,12 +11,15 @@ import java.util.List;
 
 @Controller
 public class PaginaController {
+
     int visitasGlobales = 0;
 
     private final PeliculaService peliculaService;
 
     public PaginaController(PeliculaService peliculaService) {
         this.peliculaService = peliculaService;
+        System.out.println("Crando constructor de PaginaController. Recibimos PeliculaService");
+
     }
 
 
@@ -38,8 +41,6 @@ public class PaginaController {
     @GetMapping("/peliculasRuta")
     public String listaPeliculas(Model model,HttpSession session){
 
-
-
         Integer visitasIndividuales = (Integer) session.getAttribute("visitasIndividuales");
         if (visitasIndividuales == null){
             visitasIndividuales = 0;
@@ -48,13 +49,12 @@ public class PaginaController {
         visitasGlobales += 1;
         session.setAttribute("visitasIndividuales", visitasIndividuales);
 
-        List<Pelicula> peliculas = peliculaService.findAll();          // (D)
+        List<Pelicula> peliculas = peliculaService.listar();          // (D)
 
         model.addAttribute("peliculas", peliculas);
         model.addAttribute("totalPeliculas", peliculas.size());            // (E)
         model.addAttribute("visitasGlobales", visitasGlobales);
         model.addAttribute("visitasIndividuales", visitasIndividuales);
-        session.setAttribute("visitasIndividuales", visitasIndividuales);
         return "listaPeliculas";
     }
 

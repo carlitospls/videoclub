@@ -13,9 +13,10 @@ public class PeliculaService {
 
     public PeliculaService(PeliculaRepository peliculaRepository) {
         this.peliculaRepository = peliculaRepository;
+        System.out.println("Crando constructor de PeliculaService. Recibimos PeliculasRepository");
     }
 
-    public List<Pelicula> findAll() {
+    public List<Pelicula> listar() {
         return peliculaRepository.findAll();
     }
 
