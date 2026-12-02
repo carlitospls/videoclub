@@ -1,10 +1,13 @@
 package org.example.videoclub.controller;
 
 import jakarta.servlet.http.HttpSession;
+import org.example.videoclub.model.Pelicula;
 import org.example.videoclub.repository.PeliculaRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
+import java.util.List;
 
 @Controller
 public class PaginaController {
@@ -35,21 +38,19 @@ public class PaginaController {
     public String listaPeliculas(Model model,HttpSession session){
 
         Integer visitasIndividuales = (Integer) session.getAttribute("visitasIndividuales");
-
-
         if (visitasIndividuales == null){
             visitasIndividuales = 0;
         }
-
         visitasIndividuales += 1;
-
         visitasGlobales += 1;
+        session.setAttribute("visitasIndividuales", visitasIndividuales);
 
-        
-        model.addAttribute("peliculas", peliculaRepository.findAll());
+        List<Pelicula> peliculas = peliculaRepository.findAll();          // (D)
+
+        model.addAttribute("peliculas", peliculas);
+        model.addAttribute("totalPeliculas", peliculas.size());            // (E)
         model.addAttribute("visitasGlobales", visitasGlobales);
         model.addAttribute("visitasIndividuales", visitasIndividuales);
-        model.addAttribute("totalPeliculas",  peliculaRepository.());
         session.setAttribute("visitasIndividuales", visitasIndividuales);
         return "listaPeliculas";
     }

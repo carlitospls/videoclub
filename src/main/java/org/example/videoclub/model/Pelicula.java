@@ -10,8 +10,11 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Pelicula {
+
     private String titulo;
     private Integer anio;
     private Integer duracion;
     private Integer copias;
+
+
 }
