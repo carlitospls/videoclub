@@ -13,12 +13,6 @@ import java.util.List;
 public class PaginaController {
     int visitasGlobales = 0;
 
-    PeliculaRepository peliculaRepository;
-
-    public PaginaController(PeliculaRepository peliculaRepository) {
-        this.peliculaRepository = peliculaRepository;
-    }
-
     @GetMapping("/acercaDe")
     public String acercaDe(){
         return "acercaDeVista";
@@ -36,6 +30,8 @@ public class PaginaController {
 
     @GetMapping("/peliculasRuta")
     public String listaPeliculas(Model model,HttpSession session){
+
+
 
         Integer visitasIndividuales = (Integer) session.getAttribute("visitasIndividuales");
         if (visitasIndividuales == null){
