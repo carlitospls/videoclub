@@ -3,6 +3,7 @@ package org.example.videoclub.controller;
 import jakarta.servlet.http.HttpSession;
 import org.example.videoclub.model.Pelicula;
 import org.example.videoclub.repository.PeliculaRepository;
+import org.example.videoclub.service.PeliculaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,8 @@ import java.util.List;
 @Controller
 public class PaginaController {
     int visitasGlobales = 0;
+
+    private PeliculaService peliculaService;
 
     @GetMapping("/acercaDe")
     public String acercaDe(){
@@ -41,7 +44,7 @@ public class PaginaController {
         visitasGlobales += 1;
         session.setAttribute("visitasIndividuales", visitasIndividuales);
 
-        List<Pelicula> peliculas = peliculaRepository.findAll();          // (D)
+        List<Pelicula> peliculas = peliculaService.findAll();          // (D)
 
         model.addAttribute("peliculas", peliculas);
         model.addAttribute("totalPeliculas", peliculas.size());            // (E)

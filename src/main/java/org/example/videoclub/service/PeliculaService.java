@@ -1,7 +1,10 @@
 package org.example.videoclub.service;
 
+import org.example.videoclub.model.Pelicula;
 import org.example.videoclub.repository.PeliculaRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class PeliculaService {
@@ -12,5 +15,8 @@ public class PeliculaService {
         this.peliculaRepository = peliculaRepository;
     }
 
+    public List<Pelicula> findAll() {
+        return peliculaRepository.findAll();
+    }
 
 }
