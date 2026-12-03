@@ -6,6 +6,7 @@ import org.example.videoclub.service.PeliculaService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 
@@ -56,6 +57,17 @@ public class PaginaController {
         model.addAttribute("visitasGlobales", visitasGlobales);
         model.addAttribute("visitasIndividuales", visitasIndividuales);
         return "listaPeliculas";
+    }
+
+
+    @GetMapping("/peliculas/nueva")
+    public String formularioPelicula(){
+        return "formularioPelicula";
+    }
+
+    @PostMapping
+    public String formularioPeliculaPost(){
+        return "redirect:/peliculasRuta";
     }
 
 
