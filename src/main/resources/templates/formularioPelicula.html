@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head> <meta charset="UTF-8"> </head>
 <body>
 
 <h2>Nueva película</h2>
 
-<form th:action="@{/pelicula/nueva}" th:object="${pelicula}" method="post">
+<form th:action="@{/peliculas/nueva}" th:object="${pelicula}" method="post">
 <p>
     <label>Título</label>
     <input type="text" th:value="${titulo}" name="Título">
 </p>
 
 <p>
-<label>Año</label>
-<input type="text" th:value="${anio}" name="año">
+    <label>Año</label>
+    <input type="text" th:value="${anio}" name="año">
 </p>
 
 <p>
-<label>Duración (min)</label>
-<input type="text" th:value="${duracion}" name="duracion">
+    <label>Duración (min)</label>
+    <input type="text" th:value="${duracion}" name="duracion">
 </p>
 
 <p>
@@ -26,10 +27,9 @@
 </p>
 
 <p>
-    <label>Guardar</label>
-    <button type="button" th:value="${guardar}" name="guardar">
-    </button>
+    <button type="submit">Guardar </button>
 </p>
+
 </form>
 <p><a th:href="@{/}">Volver a la portada</a></p>
 
