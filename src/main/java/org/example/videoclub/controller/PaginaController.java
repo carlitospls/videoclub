@@ -65,7 +65,7 @@ public class PaginaController {
         return "formularioPelicula";
     }
 
-    @PostMapping("/peluculas/nueva")
+    @PostMapping("/peliculas/nueva")
     public String formularioPeliculaPost(){
         return "redirect:/peliculasRuta";
     }

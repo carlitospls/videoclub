@@ -5,25 +5,25 @@
 
 <h2>Nueva película</h2>
 
-<form th:action="@{/peliculas/nueva}" th:object="${pelicula}" method="post">
+<form th:action="@{/peliculas/nueva}" method="post">
 <p>
     <label>Título</label>
-    <input type="text" th:value="${titulo}" name="Título">
+    <input type="text" name="titulo">
 </p>
 
 <p>
     <label>Año</label>
-    <input type="text" th:value="${anio}" name="año">
+    <input type="text" name="anio">
 </p>
 
 <p>
     <label>Duración (min)</label>
-    <input type="text" th:value="${duracion}" name="duracion">
+    <input type="text" name="duracion">
 </p>
 
 <p>
     <label>Copias</label>
-    <input type="text" th:value="${copias}" name="copias">
+    <input type="text" name="copias">
 </p>
 
 <p>
@@ -34,3 +34,4 @@
 <p><a th:href="@{/}">Volver a la portada</a></p>
 
 </body>
+</html>
